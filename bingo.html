@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BINGOO GAME</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            background-color: white;
+            margin: 0;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: #1488CC;  /* fallback for old browsers */
+background: -webkit-linear-gradient(to bottom, #2B32B2, #1488CC);  /* Chrome 10-25, Safari 5.1-6 */
+background: linear-gradient(to bottom, #2B32B2, #1488CC); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 4000px;
+            text-align: center;
+        }
+        h1, h2, h3 {
+            color: #333;
+        }
+        button {
+            padding: 6px 16px;
+            font-size: 1.5em;
+            cursor: pointer;
+            border: none;
+            border-radius: 15px;
+            background-color: #06142e;
+            color: white;
+            margin: 3px;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #02def2;
+        }
+        button:disabled {
+            background-color: yellow;
+            cursor: not-allowed;
+        }
+
+        /* Card Selection Page */
+        .card-selection-page p {
+            margin-bottom: 0px;
+        }
+        .card-selection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 5px;
+            margin-top: 10px;
+            max-height: 350px;
+            overflow-y: auto;
+            padding: 0px;
+            border: 10px solid #eee;
+            border-radius: 1px;
+            background-color:  #1488CC;  /* fallback for old browsers */
+background: -webkit-linear-gradient(to right, #2B32B2, #1488CC);  /* Chrome 10-25, Safari 5.1-6 */
+background: linear-gradient(to right, #2B32B2, #1488CC); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+;
+        }
+        .card-id-item {
+            padding: 10px;
+            background-color: white;
+            border: 9px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+        }
+        .card-id-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .card-id-item.selected {
+            background-color: #007bff;
+            color: white;
+            border-color: #0056b3;
+        }
+        .selection-controls {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+            width: 100%;
+            max-width: 300px;
+            text-align: center;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        .input-group input[type="number"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            width: 80%;
+            max-width: 200px;
+            box-sizing: border-box;
+            font-size: 1.5em;
+            text-align: center;
+        }
+        .interval-selection {
+            display: flex;
+            justify-content: left;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            padding: px;
+            border: px solid #ddd;
+            border-radius: 1px;
+            background-color: #f9f9f9;
+        }
+        .interval-selection label {
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .interval-selection input[type="radio"] {
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        /* Game Page */
+        .game-page {
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .top-game-info-section {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            width: 100%;
+            max-width: 900px;
+        }
+        .game-info-item {
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 5px;
+            flex: 1;
+            min-width: 10px;
+        }
+        .game-info-item h3 {
+            margin-top: 0;
+            margin-bottom: 5px;
+            color: #007bff;
+            font-size: 1.7em;
+        }
+        .game-info-item p {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 0;
+        }
+        #totalCardValue, #gameTotalCardValue {
+            font-size: 3.2em;
+            color: #28a745;
+            transition: transform 0.2s ease;
+            display: block;
+            padding: 5px 0;
+        }
+        #totalCardValue:hover, #gameTotalCardValue:hover {
+            transform: scale(1.05);
+        }
+
+        .game-main-display-row {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            width: 100%;
+            margin-top: 20px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .bingo-board-container {
+            overflow-x: hidden;
+            padding-bottom: 0;
+            display: flex;
+            justify-content: center;
+            flex-grow: 1;
+            max-width: fit-content;
+            order: 1;
+        }
+        .bingo-board-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            background-color: #fefefe;
+            width: fit-content;
+        }
+
+        .letter-section {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            overflow-x: visible;
+            gap: 8px;
+            justify-content: flex-start;
+            padding-bottom: 0;
+        }
+        
+        .letter-label {
+            flex-shrink: 0;
+            font-size: 2em;
+            font-weight: bold;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-right: 15px;
+            min-width: 50px;
+            text-align: center;
+        }
+        .b-label { background-color: #e74c3c; }
+        .i-label { background-color: #f1c40f; }
+        .n-label { background-color: #27ae60; }
+        .g-label { background-color: #3498db; }
+        .o-label { background-color: #9b59b6; }
+
+        .number-cell {
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            font-size: 2.1em; /* Default font size */
+            font-weight: bold;
+            width: 60px;
+            height: 60px;
+            transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+            box-shadow: 0 8px 5px rgba(0,0,0,0.08);
+        }
+        .number-cell.called {
+            background-color: #000080;
+            color: white;
+            border-color: #218838;
+            box-shadow: 0 0 12px rgba(40, 167, 69, 0.7);
+            transform: scale(1.05);
+        }
+
+        .side-panel {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 300px;
+            order: 2;
+        }
+        .side-panel > div {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .last-called-number {
+            /* Now part of .side-panel > div, so inherits basic styles */
+        }
+        .big-number {
+            font-size: 10em;
+            font-weight: bolder;
+            color: #0a061a;
+            background-color: #fefefe;
+            border: 15px double;
+            border-radius: 50%; */
+            padding: 20px 40px;
+            display: inline-block;
+            box-shadow: 0 0 50px rgba(0, 123, 255, 0.5);
+            animation: bigNumberPulse 1.2s infinite alternate;
+        }
+        @keyframes bigNumberPulse {
+            from { transform: scale(1); box-shadow: 0 0 15px rgba(0, 123, 255, 0.3); }
+            to { transform: scale(1.1); box-shadow: 0 0 25px rgba(0, 123, 255, 0.8); }
+        }
+
+        .card-viewer-section .search-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+        .card-viewer-section .search-section input {
+            width: 100%;
+            max-width: 200px;
+            box-sizing: border-box;
+        }
+        .card-viewer-section .search-section button {
+            width: 100%;
+            max-width: 200px;
+        }
+        
+        .win-status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 9px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        .win-status.winner {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .win-status.loser {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .game-controls-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .game-controls-section button {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1em;
+        }
+
+        /* Page Visibility Control */
+        .hidden {
+            display: none;
+        }
+
+        .go-back-control {
+            margin-top: 30px;
+            width: 100%;
+            max-width: 900px;
+            text-align: center;
+        }
+        .go-back-control button {
+            width: auto;
+            min-width: 180px;
+        }
+
+        /* --- MODAL STYLES --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .modal-overlay.visible .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 2em;
+            color: #555;
+            cursor: pointer;
+            padding: 5px;
+            line-height: 1;
+        }
+        .modal-close-btn:hover {
+            color: #000;
+        }
+
+        /* Viewer Card Display within Modal (larger size) */
+        .modal-viewer-card-display {
+            border: 2px solid #555;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            width: 100%;
+            text-align: center;
+            font-size: 1em;
+            margin-top: 15px;
+        }
+        .modal-viewer-card-display h4 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1.8em;
+        }
+        .modal-viewer-card-display .viewer-card-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 3px;
+            margin-top: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .modal-viewer-card-display .header-cell {
+            font-size: 1.2em;
+            padding: 8px 0;
+            background-color: #6c757d;
+            color: white;
+            font-weight: bold;
+        }
+        .modal-viewer-card-display .card-number-cell {
+            border: 1px solid #eee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 0;
+            background-color: #fff;
+            font-weight: bold;
+            font-size: 1.5em; /* Default font size for modal card numbers */
+        }
+        .modal-viewer-card-display .card-number-cell.matched {
+            background-color: #add8e6;
+            color: #000;
+        }
+        .modal-viewer-card-display .card-number-cell.winner-cell {
+            background-color: #28a745;
+            color: white;
+            border-color: #218838;
+            box-shadow: 0 0 5px rgba(40, 167, 69, 0.5);
+        }
+        .modal-viewer-card-display .free-space {
+            background-color: #f0f0f0;
+            font-weight: bolder;
+            color: #666;
+        }
+        .modal-win-status {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        .modal-win-status.winner {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .modal-win-status.loser {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+
+        /* Responsive Adjustments */
+        @media (max-width: 1400px) {
+            .game-main-display-row {
+                flex-direction: column;
+                align-items: center;
+            }
+            .bingo-board-container,
+            .side-panel {
+                width: 100%;
+                max-width: 900px;
+                margin-top: 15px;
+            }
+            .bingo-board-layout {
+                 min-width: unset;
+                 width: 100%;
+            }
+            .letter-section {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .game-info-item {
+                width: 90%;
+            }
+            .number-cell {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5em;
+            }
+            .letter-label {
+                font-size: 1.8em;
+                padding: 6px 10px;
+                min-width: 35px;
+                margin-right: 8px;
+            }
+            .side-panel {
+                width: 90%;
+            }
+            #totalCardValue, #gameTotalCardValue {
+                font-size: 1.8em;
+            }
+            /* Modal adjustments for small screens */
+            .modal-content {
+                width: 95%;
+                padding: 15px;
+            }
+            .modal-viewer-card-display h4 {
+                font-size: 1.5em;
+            }
+            .modal-viewer-card-display .card-number-cell {
+                font-size: 1.2em;
+                padding: 10px 0;
+            }
+            .modal-viewer-card-display .header-cell {
+                font-size: 0.9em;
+                padding: 5px 0;
+            }
+            .modal-win-status {
+                font-size: 1.1em;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container card-selection-page">
+        <h1>የቢንጎ ካርድዎን ይምረጡ</h1>
+        <p>ከዚህ በታች ካሉ 150 ካርዶች ውስጥ የሚጫወቱትን ካርዶች ይምረጡ።</p>
+
+        <div class="input-group">
+            <label for="cardPriceInput">የቢንጎ ካርድ ዋጋ በአንድ ካርድ (ብር):</label>
+            <input type="number" id="cardPriceInput" value="10" min="1" step="0.5">
+        </div>
+
+        <div class="interval-selection">
+            <label>
+                <input type="radio" name="callInterval" value="3000" checked> 3 ሰከንድ
+            </label>
+            <label>
+                <input type="radio" name="callInterval" value="4000"> 4 ሰከንድ
+            </label>
+            <label>
+                <input type="radio" name="callInterval" value="5000"> 5 ሰከንድ
+            </label>
+        </div>
+
+        <div class="card-selection-grid" id="cardSelectionGrid">
+            </div>
+
+        <div class="selection-controls">
+            <p>አጠቃላይ የካርዶች ዋጋ: <span id="totalCardValue">0.00 ብር</span></p>
+            <button id="clearAllSelectionsBtn">ሁሉንም ምርጫዎች አጥፋ</button>
+            <button id="playSelectedCardsBtn" disabled>Play Now</button>
+        </div>
+    </div>
+
+    <div class="container game-page hidden">
+        <h1>BINGO GAME</h1>
+
+        <div class="top-game-info-section">
+            <div class="game-info-item">
+                <h3>የካርዶች አጠቃላይ ዋጋ</h3>
+                <p id="gameTotalCardValue">0.00 ብር</p>
+            </div>
+            <div class="game-info-item">
+                <h3>የወጡ ቁጥሮች</h3>
+                <p id="calledNumbersCounter">0 / 75</p>
+            </div>
+        </div>
+        
+        <div class="game-main-display-row">
+            <div class="bingo-board-container">
+                <div class="bingo-board-layout" id="bingoCallerBoard">
+                    </div>
+            </div>
+
+            <div class="side-panel">
+                <div class="game-controls-section">
+                    <button id="startGameBtn">start</button>
+                    <button id="pauseGameBtn" disabled>pause</button>
+                    <button id="resumeGameBtn" class="hidden">resume game</button>
+                    <button id="stopGameBtn" disabled>stop game</button>
+                </div>
+
+                <div class="last-called-number">
+                    <h3>መጨረሻ የወጣ ቁጥር:</h3>
+                    <div class="big-number" id="lastCalledNumber">?</div>
+                    <p id="callOrderMessage"></p>
+                </div>
+
+                <div class="card-viewer-section">
+                    <h2>cards</h2>
+                    <div class="search-section">
+                        <input type="number" id="cardSearchInput" placeholder="ካርድ ID አስገባ (1-150)" min="1" max="150">
+                        <button id="showCardInModalBtn">show card</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="go-back-control">
+            <button id="goBackBtn">go back</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="cardModal">
+        <div class="modal-content">
+            <button class="modal-close-btn" id="closeModalBtn">&times;</button>
+            <div class="modal-viewer-card-display" id="modalViewerCardDisplay">
+                </div>
+            <div class="win-status hidden modal-win-status" id="modalWinStatusMessage">
+                </div>
+        </div>
+    </div>
+
+    <audio id="applauseSound" src="https://www.soundjay.com/buttons/sounds/applause-2.mp3" preload="auto"></audio>
+    <script>
+        // --- Constants ---
+        const NUM_BINGO_CARDS = 150; // Now we truly have 150 cards
+        let CALL_INTERVAL = 3000; // Default to 3 seconds
+        const DISCOUNT_RATE_TIER1 = 0.15; // NEW: 15% for <= 10 cards
+        const DISCOUNT_RATE_TIER2 = 0.25; // 25% for > 10 and <= 50 cards
+        const DISCOUNT_RATE_TIER3 = 0.30; // 30% for > 50 cards
+
+        // --- PREDEFINED BINGO CARDS DATA ---
+        // THIS ARRAY NOW CONTAINS ALL 150 BINGO CARDS
+        const PREDEFINED_BINGO_CARDS_DATA = [
+            {"id":1,"cardGrid":[[15,22,37,56,65],[2,27,41,52,68],[7,17,"FREE",57,67],[14,18,36,59,73],[11,24,38,58,63]]},{"id":2,"cardGrid":[[11,26,43,59,75],[12,22,39,51,62],[6,18,"FREE",56,65],[13,28,33,52,66],[8,23,40,47,71]]},{"id":3,"cardGrid":[[13,17,44,55,75],[5,18,35,50,64],[6,16,"FREE",54,68],[9,27,45,51,70],[10,19,34,57,61]]},{"id":4,"cardGrid":[[6,20,38,51,66],[13,25,43,56,69],[7,23,"FREE",48,74],[3,16,32,47,68],[12,19,31,52,62]]},{"id":5,"cardGrid":[[14,30,31,57,61],[2,29,41,60,62],[11,17,"FREE",54,66],[15,25,38,46,63],[6,20,37,52,74]]},{"id":6,"cardGrid":[[15,18,39,47,73],[10,29,42,48,61],[6,27,"FREE",54,72],[9,25,36,49,63],[7,23,44,57,67]]},{"id":7,"cardGrid":[[1,20,37,55,74],[2,21,34,49,66],[3,28,"FREE",56,63],[5,24,41,59,65],[8,16,44,47,67]]},{"id":8,"cardGrid":[[5,28,32,60,64],[1,23,33,58,74],[11,18,"FREE",56,72],[14,16,42,49,71],[3,26,36,51,61]]},{"id":9,"cardGrid":[[5,20,35,53,73],[7,28,43,59,74],[1,17,"FREE",56,66],[9,27,32,51,70],[15,26,31,60,69]]},{"id":10,"cardGrid":[[2,20,41,48,75],[6,29,39,46,68],[7,27,"FREE",55,63],[10,21,36,60,61],[1,25,37,49,67]]},{"id":11,"cardGrid":[[5,20,31,51,61],[8,16,33,56,62],[15,26,"FREE",54,71],[14,17,37,55,75],[1,23,36,50,64]]},{"id":12,"cardGrid":[[15,23,41,60,63],[13,18,31,52,72],[6,28,"FREE",54,67],[7,24,39,49,68],[1,30,33,53,70]]},{"id":13,"cardGrid":[[7,27,41,48,70],[15,28,43,60,72],[3,19,"FREE",59,62],[6,18,31,49,64],[5,30,33,46,66]]},{"id":14,"cardGrid":[[5,19,37,53,64],[3,28,32,54,65],[11,18,"FREE",57,63],[4,29,36,50,70],[8,26,35,55,67]]},{"id":15,"cardGrid":[[5,26,43,59,66],[2,30,34,52,70],[6,24,"FREE",56,62],[11,20,35,49,65],[3,19,39,47,65]]},{"id":16,"cardGrid":[[5,20,32,50,61],[12,19,40,55,75],[9,17,"FREE",60,72],[7,29,45,47,66],[6,16,41,49,63]]},{"id":17,"cardGrid":[[7,25,36,49,67],[6,21,40,57,61],[11,16,"FREE",51,66],[9,18,44,52,70],[5,23,35,59,63]]},{"id":18,"cardGrid":[[11,28,39,58,70],[1,27,41,53,68],[15,25,"FREE",49,67],[3,26,43,52,63],[9,23,43,50,75]]},{"id":19,"cardGrid":[[13,29,44,53,73],[4,24,41,48,62],[8,30,"FREE",49,66],[9,21,40,52,68],[10,16,39,55,65]]},{"id":20,"cardGrid":[[10,24,40,59,65],[4,20,44,47,75],[15,23,"FREE",50,67],[6,18,39,54,70],[13,16,35,48,68]]},{"id":21,"cardGrid":[[12,17,41,47,71],[14,23,42,55,70],[15,20,"FREE",50,72],[8,30,33,59,73],[11,27,37,56,68]]},{"id":22,"cardGrid":[[12,18,44,49,64],[7,25,40,56,71],[11,23,"FREE",50,62],[9,19,35,55,69],[8,22,37,51,73]]},{"id":23,"cardGrid":[[12,27,39,47,71],[13,24,36,49,65],[2,20,"FREE",55,73],[6,28,42,58,75],[11,23,33,59,69]]},{"id":24,"cardGrid":[[9,24,40,54,69],[6,26,39,60,63],[2,29,"FREE",56,74],[12,23,35,48,72],[15,21,45,52,65]]},{"id":25,"cardGrid":[[13,28,44,58,73],[10,30,43,49,67],[6,18,"FREE",60,63],[1,27,39,52,61],[4,25,34,56,69]]},{"id":26,"cardGrid":[[12,27,41,50,65],[4,29,34,51,69],[11,26,"FREE",46,71],[3,24,33,60,70],[1,21,31,58,63]]},{"id":27,"cardGrid":[[9,26,45,47,74],[13,18,31,51,68],[6,27,"FREE",59,63],[11,16,42,60,69],[5,29,35,46,73]]},{"id":28,"cardGrid":[[7,25,42,55,74],[13,28,43,46,67],[3,29,"FREE",59,70],[14,16,33,60,68],[6,20,34,50,72]]},{"id":29,"cardGrid":[[4,29,44,50,61],[8,28,37,51,66],[1,17,"FREE",52,68],[7,22,42,57,70],[10,23,35,53,71]]},{"id":30,"cardGrid":[[3,27,39,56,65],[15,28,33,53,75],[12,16,"FREE",58,62],[13,26,32,54,71],[6,20,41,51,61]]},{"id":31,"cardGrid":[[5,16,35,49,70],[9,23,42,60,68],[4,26,"FREE",56,73],[3,20,45,50,61],[6,25,44,54,74]]},{"id":32,"cardGrid":[[7,24,44,58,69],[14,16,42,60,72],[8,29,"FREE",46,74],[1,21,34,59,62],[9,17,33,49,75]]},{"id":33,"cardGrid":[[14,26,33,47,69],[7,18,44,55,67],[12,25,"FREE",52,65],[9,20,45,56,73],[13,19,42,51,62]]},{"id":34,"cardGrid":[[11,16,33,56,74],[3,17,38,58,73],[15,27,"FREE",50,67],[13,25,36,57,66],[2,24,32,52,65]]},{"id":35,"cardGrid":[[8,20,35,50,70],[1,23,38,53,73],[11,19,"FREE",51,68],[3,28,43,56,67],[5,27,41,59,63]]},{"id":36,"cardGrid":[[15,20,42,51,70],[3,18,44,47,67],[4,28,"FREE",60,74],[8,24,39,49,73],[13,22,31,56,75]]},{"id":37,"cardGrid":[[12,27,44,55,69],[1,22,37,51,63],[4,24,"FREE",57,64],[8,21,43,53,71],[6,20,41,54,70]]},{"id":38,"cardGrid":[[10,21,32,49,74],[1,18,41,48,75],[2,19,"FREE",60,62],[6,27,37,53,67],[8,29,35,55,68]]},{"id":39,"cardGrid":[[14,23,45,60,63],[5,28,38,52,72],[7,30,"FREE",59,62],[2,22,32,54,67],[9,19,31,56,70]]},{"id":40,"cardGrid":[[1,29,36,52,66],[4,23,33,47,73],[9,30,"FREE",60,63],[3,20,45,55,69],[6,24,42,46,74]]},{"id":41,"cardGrid":[[1,23,31,60,69],[6,22,37,50,70],[13,19,"FREE",58,75],[5,28,42,54,64],[3,27,38,47,]]},{"id":42,"cardGrid":[[15,16,45,60,67],[1,22,41,54,70],[4,30,"FREE",56,62],[5,26,44,51,75],[8,25,31,48,71]]},{"id":43,"cardGrid":[[11,17,35,48,62],[5,23,38,52,75],[7,25,"FREE",51,63],[1,26,44,53,73],[15,30,41,46,65]]},{"id":44,"cardGrid":[[12,19,44,46,61],[8,16,42,48,71],[7,26,"FREE",56,67],[1,17,45,58,64],[5,29,38,54,74]]},{"id":45,"cardGrid":[[7,16,42,52,64],[10,20,35,57,72],[14,27,"FREE",58,69],[8,17,33,55,63],[6,19,32,59,61]]},{"id":46,"cardGrid":[[8,19,45,57,69],[10,24,35,49,62],[9,30,"FREE",53,66],[11,18,44,51,65],[4,25,31,48,68]]},{"id":47,"cardGrid":[[14,29,38,53,66],[11,20,35,58,74],[10,17,"FREE",59,61],[4,25,44,56,75],[7,23,37,49,64]]},{"id":48,"cardGrid":[[14,22,45,53,67],[7,23,44,59,74],[8,29,"FREE",52,68],[10,24,34,55,70],[9,25,38,54,71]]},{"id":49,"cardGrid":[[1,24,35,59,64],[7,29,40,50,73],[8,23,"FREE",57,75],[12,27,32,48,61],[10,18,39,54,62]]},{"id":50,"cardGrid":[[13,27,32,57,74],[15,17,31,46,65],[8,30,"FREE",55,63],[3,21,34,60,70],[5,25,37,53,66]]},{"id":51,"cardGrid":[[15,16,43,56,63],[14,30,32,49,65],[9,20,"FREE",51,62],[11,25,44,52,69],[4,26,34,48,70]]},{"id":52,"cardGrid":[[2,21,35,59,68],[3,19,41,58,67],[11,24,"FREE",54,62],[5,16,34,53,65],[7,17,39,47,63]]},{"id":53,"cardGrid":[[9,28,40,51,71],[1,29,31,46,75],[2,27,"FREE",50,64],[5,23,41,47,66],[6,30,45,53,72]]},{"id":54,"cardGrid":[[13,20,34,47,63],[2,21,44,58,73],[3,28,"FREE",48,62],[6,16,43,50,66],[5,17,38,51,65]]},{"id":55,"cardGrid":[[14,16,45,56,75],[8,23,43,47,69],[1,19,"FREE",57,74],[5,18,41,52,72],[11,21,34,46,68]]},{"id":56,"cardGrid":[[1,25,36,60,74],[5,30,43,50,72],[7,21,"FREE",55,69],[12,24,34,51,71],[15,17,40,49,63]]},{"id":57,"cardGrid":[[10,23,33,60,69],[2,20,40,56,75],[3,22,"FREE",59,68],[7,30,44,53,65],[9,19,31,58,61]]},{"id":58,"cardGrid":[[2,30,32,46,62],[5,21,35,51,63],[19,20,"FREE",50,64],[11,23,39,54,66],[1,29,44,57,73]]},{"id":59,"cardGrid":[[13,19,39,52,71],[1,25,37,50,74],[4,18,"FREE",55,61],[7,21,44,47,64],[5,30,41,49,66]]},{"id":60,"cardGrid":[[4,22,36,49,61],[2,18,37,60,63],[14,26,"FREE",59,65],[7,21,42,57,73],[10,20,31,46,75]]},{"id":61,"cardGrid":[[12,25,37,57,69],[8,23,43,53,65],[6,18,"FREE",46,72],[1,16,44,48,62],[9,24,32,56,68]]},{"id":62,"cardGrid":[[1,20,31,54,69],[7,28,36,60,68],[15,30,"FREE",47,74],[11,17,37,53,67],[3,22,44,58,72]]},{"id":63,"cardGrid":[[3,17,40,46,73],[13,21,42,52,63],[6,20,"FREE",56,69],[9,19,34,47,71],[10,26,45,53,68]]},{"id":64,"cardGrid":[[12,19,38,50,66],[3,21,34,52,71],[4,22,"FREE",48,72],[6,26,33,58,62],[9,20,42,57,64]]},{"id":65,"cardGrid":[[13,16,31,58,75],[5,25,37,60,62],[8,26,"FREE",47,64],[9,27,43,49,66],[11,22,44,51,68]]},{"id":66,"cardGrid":[[11,25,37,59,72],[7,27,40,47,67],[1,23,"FREE",52,69],[10,24,45,49,66],[4,16,39,60,63]]},{"id":67,"cardGrid":[[12,27,42,47,61],[13,26,39,54,72],[6,21,"FREE",50,74],[5,24,33,58,69],[11,23,36,56,70]]},{"id":68,"cardGrid":[[7,30,35,59,62],[15,29,33,60,67],[11,27,"FREE",51,71],[4,26,37,52,73],[13,22,31,55,66]]},{"id":69,"cardGrid":[[15,18,34,49,68],[5,20,40,51,61],[7,22,"FREE",56,69],[6,26,35,58,62],[9,28,42,52,70]]},{"id":70,"cardGrid":[[7,29,43,58,67],[8,23,33,47,68],[10,24,"FREE",48,69],[12,17,39,52,73],[14,18,36,56,62]]},{"id":71,"cardGrid":[[2,30,31,47,73],[3,16,36,53,71],[8,26,"FREE",56,68],[6,23,33,53,75],[9,19,45,50,63]]},{"id":72,"cardGrid":[[2,23,42,47,73],[11,28,40,53,70],[8,21,"FREE",57,64],[7,27,44,55,66],[1,19,35,48,72]]},{"id":73,"cardGrid":[[14,18,37,60,62],[7,24,31,51,63],[13,30,"FREE",55,71],[10,25,43,58,74],[3,22,38,56,64]]},{"id":74,"cardGrid":[[10,19,39,53,65],[6,23,35,47,72],[15,16,"FREE",57,74],[5,22,34,52,73],[7,17,44,60,61]]},{"id":75,"cardGrid":[[10,27,41,57,73],[1,29,35,51,62],[3,17,"FREE",54,64],[9,19,32,47,65],[4,24,39,58,69]]},{"id":76,"cardGrid":[[14,30,31,47,62],[15,29,34,60,63],[2,19,"FREE",59,68],[5,21,39,54,70],[7,23,41,55,69]]},{"id":77,"cardGrid":[[15,22,38,49,67],[11,23,37,52,72],[10,29,"FREE",47,71],[8,18,39,56,66],[9,20,36,60,63]]},{"id":78,"cardGrid":[[13,18,34,53,68],[4,17,41,52,61],[3,20,"FREE",59,64],[10,29,32,54,65],[5,28,40,50,73]]},{"id":79,"cardGrid":[[3,26,39,46,71],[2,30,42,57,61],[12,19,"FREE",58,66],[4,22,38,59,67],[6,21,40,52,62]]},{"id":80,"cardGrid":[[2,23,45,53,70],[12,18,36,58,64],[15,20,"FREE",48,63],[7,22,34,52,71],[3,16,42,46,72]]},{"id":81,"cardGrid":[[13,28,43,48,74],[9,19,37,57,68],[11,23,"FREE",56,61],[4,30,44,51,67],[6,16,38,46,75]]},{"id":82,"cardGrid":[[11,23,40,56,68],[2,28,45,47,72],[7,27,"FREE",59,73],[6,20,38,51,63],[12,30,35,46,74]]},{"id":83,"cardGrid":[[5,26,45,56,70],[11,18,43,49,74],[1,28,"FREE",52,66],[4,21,41,57,68],[10,23,38,54,69]]},{"id":84,"cardGrid":[[3,27,45,52,73],[7,18,44,55,67],[12,25,"FREE",58,65],[9,20,40,56,70],[13,19,42,51,62]]},{"id":85,"cardGrid":[[7,30,35,54,62],[5,29,33,60,67],[11,27,"FREE",51,71],[4,26,37,52,73],[13,22,31,59,66]]},{"id":86,"cardGrid":[[7,22,38,56,74],[9,28,44,46,67],[13,19,"FREE",59,73],[15,16,36,57,61],[14,29,40,50,65]]},{"id":87,"cardGrid":[[12,16,37,58,73],[14,25,41,59,66],[10,27,"FREE",56,70],[9,21,39,46,63],[13,24,32,58,67]]},{"id":88,"cardGrid":[[3,17,39,58,64],[13,28,40,50,67],[11,19,"FREE",52,69],[7,23,31,55,74],[1,24,45,47,70]]},{"id":89,"cardGrid":[[13,20,44,53,62],[1,29,35,46,63],[9,17,"FREE",59,72],[7,26,38,56,68],[15,21,41,51,67]]},{"id":90,"cardGrid":[[15,18,34,51,75],[14,27,43,58,69],[1,25,"FREE",56,70],[13,22,38,50,61],[2,23,35,49,74]]},{"id":91,"cardGrid":[[14,20,40,59,66],[8,19,35,56,68],[2,21,"FREE",57,69],[10,23,44,47,70],[6,28,33,52,73]]},{"id":92,"cardGrid":[[13,26,39,53,63],[1,28,45,47,74],[4,24,"FREE",56,71],[5,18,35,51,68],[15,22,43,57,67]]},{"id":93,"cardGrid":[[1,18,33,49,65],[14,22,37,52,68],[5,21,"FREE",56,74],[9,27,39,54,61],[11,23,45,55,71]]},{"id":94,"cardGrid":[[2,19,35,56,68],[15,26,43,50,69],[13,21,"FREE",51,73],[14,23,39,57,64],[6,20,41,47,72]]},{"id":95,"cardGrid":[[10,19,31,52,64],[3,27,35,53,74],[12,28,"FREE",57,69],[7,23,43,47,68],[15,17,39,58,61]]},{"id":96,"cardGrid":[[13,21,35,49,66],[8,29,36,52,73],[15,17,"FREE",50,61],[14,24,31,53,74],[1,20,44,56,62]]},{"id":97,"cardGrid":[[4,25,45,51,71],[12,28,34,53,62],[7,19,"FREE",59,73],[13,23,38,47,67],[10,26,31,50,64]]},{"id":98,"cardGrid":[[1,18,34,51,63],[12,23,37,50,71],[6,29,"FREE",57,66],[9,27,44,52,64],[15,24,35,48,70]]},{"id":99,"cardGrid":[[2,20,40,46,65],[10,26,32,58,70],[11,24,"FREE",53,69],[13,18,44,59,73],[3,22,37,54,74]]},{"id":100,"cardGrid":[[14,20,40,55,67],[15,19,34,52,62],[13,23,"FREE",46,68],[3,28,35,50,71],[10,21,31,57,74]]},{"id":101,"cardGrid":[[12,17,40,58,74],[15,26,36,47,65],[13,22,"FREE",52,68],[3,29,31,54,72],[1,28,43,55,67]]},{"id":102,"cardGrid":[[15,20,32,49,70],[11,27,35,53,61],[8,29,"FREE",48,68],[14,24,38,57,74],[10,18,41,50,69]]},{"id":103,"cardGrid":[[11,18,39,53,66],[6,27,34,57,75],[13,25,"FREE",50,64],[4,23,31,46,68],[9,21,37,56,61]]},{"id":104,"cardGrid":[[14,25,32,55,65],[10,27,45,58,74],[2,22,"FREE",57,72],[11,16,33,52,66],[15,23,38,49,68]]},{"id":105,"cardGrid":[[10,29,42,47,69],[12,20,38,59,75],[9,17,"FREE",53,63],[14,26,31,56,68],[1,19,40,50,62]]},{"id":106,"cardGrid":[[13,24,31,48,73],[15,27,44,57,66],[10,29,"FREE",59,62],[1,19,36,54,70],[7,20,33,52,65]]},{"id":107,"cardGrid":[[11,28,35,50,64],[13,17,45,51,69],[4,21,"FREE",52,70],[10,24,36,56,73],[9,22,38,59,71]]},{"id":108,"cardGrid":[[15,19,31,49,74],[14,24,40,55,66],[8,28,"FREE",57,73],[11,25,36,47,69],[3,23,43,58,62]]},{"id":109,"cardGrid":[[10,22,34,58,61],[13,17,45,56,70],[6,27,"FREE",53,74],[4,19,36,48,72],[15,20,33,52,67]]},{"id":110,"cardGrid":[[2,20,43,48,61],[11,27,31,52,75],[15,18,"FREE",59,67],[14,21,36,50,71],[12,23,40,54,64]]},{"id":111,"cardGrid":[[4,22,36,58,69],[14,16,42,47,64],[15,27,"FREE",53,72],[2,20,34,51,68],[13,24,37,59,73]]},{"id":112,"cardGrid":[[1,16,38,46,65],[13,29,45,54,70],[10,21,"FREE",51,67],[12,26,31,59,75],[5,23,37,58,69]]},{"id":113,"cardGrid":[[13,19,33,50,68],[4,24,37,54,72],[10,20,"FREE",56,73],[11,29,41,51,67],[2,23,35,48,63]]},{"id":114,"cardGrid":[[1,22,41,52,74],[15,26,43,56,64],[8,19,"FREE",58,75],[11,20,36,53,69],[7,28,34,49,70]]},{"id":115,"cardGrid":[[15,16,39,53,62],[12,29,32,57,64],[6,20,"FREE",50,73],[10,25,38,48,65],[14,21,34,55,69]]},{"id":116,"cardGrid":[[12,18,36,53,64],[10,29,43,50,66],[15,23,"FREE",52,71],[6,25,34,47,70],[11,21,41,59,73]]},{"id":117,"cardGrid":[[14,19,31,58,67],[1,23,44,53,68],[10,24,"FREE",56,70],[8,26,38,46,63],[7,28,45,52,75]]},{"id":118,"cardGrid":[[12,20,36,51,68],[15,27,42,57,69],[1,17,"FREE",50,71],[13,24,32,54,73],[10,22,40,58,64]]},{"id":119,"cardGrid":[[11,25,31,48,64],[13,19,39,56,66],[15,20,"FREE",51,70],[4,22,34,50,75],[8,28,43,57,61]]},{"id":120,"cardGrid":[[14,20,38,51,64],[2,23,45,46,65],[10,17,"FREE",55,73],[1,27,33,57,74],[11,25,36,59,68]]},{"id":121,"cardGrid":[[13,22,41,54,71],[3,27,35,58,63],[1,18,"FREE",59,66],[10,24,37,46,72],[15,20,32,50,68]]},{"id":122,"cardGrid":[[10,29,45,51,68],[14,19,32,57,70],[11,23,"FREE",54,63],[6,17,35,49,73],[4,28,36,58,65]]},{"id":123,"cardGrid":[[13,23,42,50,64],[15,27,36,51,74],[1,21,"FREE",55,68],[8,19,31,46,61],[5,24,44,57,70]]},{"id":124,"cardGrid":[[12,28,34,59,75],[9,17,39,47,63],[14,22,"FREE",58,66],[13,26,40,50,69],[11,25,31,54,73]]},{"id":125,"cardGrid":[[15,25,43,53,62],[6,17,38,58,74],[1,21,"FREE",54,71],[4,29,32,47,66],[9,23,37,59,68]]},{"id":126,"cardGrid":[[13,26,38,54,70],[4,21,31,57,63],[11,23,"FREE",59,74],[15,20,44,48,67],[12,18,35,50,69]]},{"id":127,"cardGrid":[[1,20,40,58,67],[7,29,43,51,62],[14,24,"FREE",56,71],[12,17,37,46,75],[10,26,35,53,69]]},{"id":128,"cardGrid":[[12,24,31,51,73],[10,18,44,57,64],[1,27,"FREE",59,67],[6,20,35,46,71],[3,25,39,53,69]]},{"id":129,"cardGrid":[[15,22,33,52,70],[5,18,42,56,66],[9,26,"FREE",50,63],[11,29,39,47,68],[7,21,35,55,73]]},{"id":130,"cardGrid":[[1,27,39,50,62],[14,23,32,58,72],[12,20,"FREE",54,75],[6,17,45,47,68],[11,28,35,56,71]]},{"id":131,"cardGrid":[[14,24,34,52,70],[10,21,36,57,63],[13,17,"FREE",48,68],[6,22,43,50,66],[15,26,37,59,74]]},{"id":132,"cardGrid":[[4,25,32,59,61],[10,23,43,56,75],[1,18,"FREE",54,67],[11,28,34,46,73],[13,20,31,50,65]]},{"id":133,"cardGrid":[[10,22,44,50,71],[2,26,35,58,67],[14,21,"FREE",51,69],[12,17,31,48,64],[6,29,42,59,73]]},{"id":134,"cardGrid":[[9,23,39,52,62],[1,17,35,56,66],[10,25,"FREE",54,74],[13,28,40,49,67],[15,20,32,57,75]]},{"id":135,"cardGrid":[[6,19,45,51,63],[10,24,37,58,72],[15,20,"FREE",53,65],[11,26,33,47,71],[12,21,41,55,69]]},{"id":136,"cardGrid":[[11,28,37,50,69],[13,21,39,54,62],[3,18,"FREE",52,70],[15,27,33,48,74],[12,25,41,57,66]]},{"id":137,"cardGrid":[[9,20,35,47,73],[11,17,42,59,66],[13,23,"FREE",51,68],[15,28,34,56,62],[2,24,37,49,67]]},{"id":138,"cardGrid":[[1,18,36,53,65],[14,26,45,58,74],[10,22,"FREE",51,67],[12,29,32,46,63],[7,27,39,57,70]]},{"id":139,"cardGrid":[[12,23,38,59,72],[10,21,34,51,68],[1,20,"FREE",52,66],[15,19,41,55,75],[2,26,40,48,64]]},{"id":140,"cardGrid":[[15,17,40,50,61],[2,28,31,58,68],[7,23,"FREE",54,73],[4,24,36,49,65],[12,20,33,52,75]]},{"id":141,"cardGrid":[[11,26,33,53,64],[6,22,44,57,72],[14,19,"FREE",50,67],[3,27,42,48,70],[9,18,37,51,61]]},{"id":142,"cardGrid":[[9,20,34,51,66],[12,25,40,55,73],[15,29,"FREE",58,75],[11,18,43,47,68],[13,27,37,54,62]]},{"id":143,"cardGrid":[[10,18,41,59,65],[7,29,37,54,62],[13,20,"FREE",52,74],[11,26,43,48,63],[15,27,35,50,71]]},{"id":144,"cardGrid":[[6,23,31,50,61],[14,24,42,57,65],[11,17,"FREE",53,70],[15,29,35,46,67],[12,20,36,54,75]]},{"id":145,"cardGrid":[[11,28,32,55,73],[13,20,38,47,70],[4,26,"FREE",50,62],[2,16,40,59,67],[9,23,37,51,68]]},{"id":146,"cardGrid":[[15,20,31,54,72],[12,22,34,59,70],[13,24,"FREE",52,63],[11,17,40,46,71],[1,25,38,57,69]]},{"id":147,"cardGrid":[[11,19,37,50,68],[14,28,45,54,63],[12,25,"FREE",51,75],[1,23,36,48,69],[3,18,44,57,62]]},{"id":148,"cardGrid":[[13,25,35,52,66],[15,29,43,51,68],[14,20,"FREE",50,74],[6,16,33,57,70],[11,28,44,56,61]]},{"id":149,"cardGrid":[[10,21,42,47,63],[1,27,32,55,67],[7,19,"FREE",51,74],[13,25,38,50,66],[4,29,31,58,70]]},{"id":150,"cardGrid":[[15,20,34,57,62],[13,23,45,46,66],[10,17,"FREE",53,70],[12,28,39,52,74],[14,27,35,58,69]]}
+        ];
+
+        // --- DOM Elements ---
+        const cardSelectionPage = document.querySelector('.card-selection-page');
+        const gamePage = document.querySelector('.game-page');
+        const cardPriceInput = document.getElementById('cardPriceInput');
+        const intervalRadios = document.querySelectorAll('input[name="callInterval"]');
+        const totalCardValueSpan = document.getElementById('totalCardValue');
+        const cardSelectionGrid = document.getElementById('cardSelectionGrid');
+        const playSelectedCardsBtn = document.getElementById('playSelectedCardsBtn');
+        const clearAllSelectionsBtn = document.getElementById('clearAllSelectionsBtn');
+
+        const gameTotalCardValueP = document.getElementById('gameTotalCardValue');
+        const calledNumbersCounterP = document.getElementById('calledNumbersCounter');
+        const lastCalledNumberDiv = document.getElementById('lastCalledNumber');
+        const bingoCallerBoard = document.getElementById('bingoCallerBoard');
+        const startGameBtn = document.getElementById('startGameBtn');
+        const pauseGameBtn = document.getElementById('pauseGameBtn');
+        const resumeGameBtn = document.getElementById('resumeGameBtn');
+        const stopGameBtn = document.getElementById('stopGameBtn');
+        const goBackBtn = document.getElementById('goBackBtn');
+        const currentCalledNumberDiv = document.getElementById('lastCalledNumber');
+        const callOrderMessageP = document.getElementById('callOrderMessage');
+
+        const cardSearchInput = document.getElementById('cardSearchInput');
+        const showCardInModalBtn = document.getElementById('showCardInModalBtn'); 
+        
+        // Modal Elements
+        const cardModal = document.getElementById('cardModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalViewerCardDisplay = document.getElementById('modalViewerCardDisplay');
+        const modalWinStatusMessage = document.getElementById('modalWinStatusMessage'); 
+
+        const applauseSound = document.getElementById('applauseSound');
+
+        // --- Game State Variables ---
+        let allGeneratedBingoCards = [];
+        let selectedCardIds = new Set();
+        let playerBingoCards = {};
+        let currentTotalCardValue = 0;
+
+        let allNumbers = [];
+        let availableNumbers = [];
+        let calledNumbers = [];
+        let gameStatus = 'stopped';
+        let gameInterval;
+
+        let synth;
+        let voices = [];
+        let amharicVoice = null;
+        let speechSynthesisInitialized = false;
+
+
+        // --- Speech Synthesis ---
+        function initializeSpeechSynthesis() {
+            if ('speechSynthesis' in window) {
+                synth = window.speechSynthesis;
+
+                synth.onvoiceschanged = () => {
+                    voices = synth.getVoices();
+                    amharicVoice = voices.find(voice => voice.lang === 'am-ET');
+                    
+                    if (amharicVoice) {
+                        console.log("የአማርኛ ድምጽ ተገኝቷል:", amharicVoice.name);
+                    } else {
+                        console.warn("የአማርኛ ድምጽ አልተገኘም። ወደ እንግሊዝኛ ድምጽ ለመቀየር በመሞከር ላይ።");
+                        amharicVoice = voices.find(voice => voice.lang.startsWith('en-'));
+                        if (amharicVoice) {
+                            console.log("የእንግሊዝኛ ድምጽ እንደ አማራጭ ተገኝቷል:", amharicVoice.name);
+                        } else {
+                            console.error("ምንም የሚገኝ ድምጽ የለም። የንግግር ውህደት አይሰራም።");
+                        }
+                    }
+                    speechSynthesisInitialized = true;
+                };
+
+                if (synth.getVoices().length > 0) {
+                    synth.onvoiceschanged();
+                }
+            } else {
+                console.warn("የእርስዎ አሳሽ የንግግር ውህደት (Web Speech API) አይደግፍም።");
+            }
+        }
+        
+        function speakMessage(message) {
+            if (synth && synth.speaking) {
+                synth.cancel();
+            }
+
+            if (!speechSynthesisInitialized) {
+                console.warn("SpeechSynthesis ገና አልተዘጋጀም። ድምጾች እስኪጫኑ ድረስ ይጠብቁ።");
+                return; 
+            }
+
+            if (synth && amharicVoice) {
+                const utterance = new SpeechSynthesisUtterance(message);
+                utterance.voice = amharicVoice;
+                utterance.rate = 1; 
+                utterance.pitch = 1;
+
+                utterance.onerror = (event) => {
+                    console.error("የንግግር ውህደት ስህተት:", event.error);
+                };
+
+                synth.speak(utterance);
+            } else {
+                console.warn(`SpeechSynthesis ድምጽ ለማውጣት ዝግጁ አይደለም።`, message);
+            }
+        }
+
+
+        // --- Bingo Card Generation & Storage Logic ---
+        class BingoCard {
+            constructor(id, cardGrid = null) {
+                this.id = id;
+                this.cardGrid = cardGrid;
+                this.markedNumbers = new Set();
+            }
+
+            markNumber(number) {
+                let found = false;
+                for (let r = 0; r < 5; r++) {
+                    for (let c = 0; c < 5; c++) {
+                        if (this.cardGrid[r][c] === number) {
+                            this.markedNumbers.add(number);
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (found) break;
+                }
+                return found;
+            }
+
+            checkBingo() {
+                const grid = this.cardGrid;
+                const marked = (r, c) => this.markedNumbers.has(grid[r][c]) || (grid[r][c] === 'FREE');
+
+                // Check rows
+                for (let r = 0; r < 5; r++) {
+                    if (marked(r, 0) && marked(r, 1) && marked(r, 2) && marked(r, 3) && marked(r, 4)) return true;
+                }
+                // Check columns
+                for (let c = 0; c < 5; c++) {
+                    if (marked(0, c) && marked(1, c) && marked(2, c) && marked(3, c) && marked(4, c)) return true;
+                }
+                // Check diagonals
+                if (marked(0, 0) && marked(1, 1) && marked(2, 2) && marked(3, 3) && marked(4, 4)) return true;
+                if (marked(0, 4) && marked(1, 3) && marked(2, 2) && marked(3, 1) && marked(4, 0)) return true;
+
+                return false;
+            }
+
+            getWinningLines() {
+                const winningLines = [];
+                const grid = this.cardGrid;
+                const marked = (r, c) => this.markedNumbers.has(grid[r][c]) || (grid[r][c] === 'FREE');
+
+                // Check rows
+                for (let r = 0; r < 5; r++) {
+                    if (marked(r, 0) && marked(r, 1) && marked(r, 2) && marked(r, 3) && marked(r, 4)) {
+                        winningLines.push([{r,c:0},{r,c:1},{r,c:2},{r,c:3},{r,c:4}]);
+                    }
+                }
+                // Check columns
+                for (let c = 0; c < 5; c++) {
+                    if (marked(0, c) && marked(1, c) && marked(2, c) && marked(3, c) && marked(4, c)) {
+                        winningLines.push([{r:0,c},{r:1,c},{r:2,c},{r:3,c},{r:4,c}]);
+                    }
+                }
+                // Check diagonals
+                if (marked(0, 0) && marked(1, 1) && marked(2, 2) && marked(3, 3) && marked(4, 4)) {
+                    winningLines.push([{r:0,c:0},{r:1,c:1},{r:2,c:2},{r:3,c:3},{r:4,c:4}]);
+                }
+                if (marked(0, 4) && marked(1, 3) && marked(2, 2) && marked(3, 1) && marked(4, 0)) {
+                    winningLines.push([{r:0,c:4},{r:1,c:3},{r:2,c:2},{r:3,c:1},{r:4,c:0}]);
+                }
+
+                return winningLines;
+            }
+        }
+
+        // --- UI Functions ---
+        function showPage(pageElement) {
+            cardSelectionPage.classList.add('hidden');
+            gamePage.classList.add('hidden');
+            pageElement.classList.remove('hidden');
+        }
+
+        // --- Card Selection Page Logic ---
+        function initializeCardSelectionGrid() {
+            cardSelectionGrid.innerHTML = ''; 
+            
+            allGeneratedBingoCards = PREDEFINED_BINGO_CARDS_DATA.map(data => new BingoCard(data.id, data.cardGrid));
+            console.log("Bingo cards loaded from predefined data.");
+
+            allGeneratedBingoCards.forEach(cardObject => {
+                const cardItem = document.createElement('div');
+                cardItem.classList.add('card-id-item');
+                cardItem.textContent = cardObject.id; 
+                cardItem.setAttribute('data-card-id', cardObject.id);
+
+                cardItem.addEventListener('click', () => {
+                    toggleCardSelection(cardObject.id, cardObject, cardItem);
+                });
+                cardSelectionGrid.appendChild(cardItem);
+            });
+
+            const storedSelectedCardIds = localStorage.getItem('selectedBingoCardIds');
+            if (storedSelectedCardIds) {
+                try {
+                    const parsedIds = JSON.parse(storedSelectedCardIds);
+                    selectedCardIds = new Set(parsedIds);
+                    selectedCardIds.forEach(id => {
+                        const cardElement = cardSelectionGrid.querySelector(`[data-card-id="${id}"]`);
+                        if (cardElement) {
+                            cardElement.classList.add('selected');
+                            // Re-instantiate BingoCard objects with their original data
+                            const originalCardData = PREDEFINED_BINGO_CARDS_DATA.find(data => data.id === id);
+                            if (originalCardData) {
+                                playerBingoCards[id] = new BingoCard(originalCardData.id, originalCardData.cardGrid);
+                            }
+                        }
+                    });
+                    console.log("Previously selected card IDs loaded.");
+                } catch (e) {
+                    console.error("Failed to load selected card IDs from Local Storage:", e);
+                    localStorage.removeItem('selectedBingoCardIds');
+                }
+            }
+
+            updateSelectionDisplay(); 
+            validatePlayButton(); 
+        }
+
+        function toggleCardSelection(cardId, cardObject, cardItemElement) { 
+            if (selectedCardIds.has(cardId)) {
+                selectedCardIds.delete(cardId);
+                delete playerBingoCards[cardId];
+                cardItemElement.classList.remove('selected');
+            } else {
+                selectedCardIds.add(cardId);
+                const originalCardData = PREDEFINED_BINGO_CARDS_DATA.find(data => data.id === cardId);
+                if (originalCardData) {
+                    playerBingoCards[cardId] = new BingoCard(originalCardData.id, originalCardData.cardGrid);
+                }
+                cardItemElement.classList.add('selected');
+            }
+            localStorage.setItem('selectedBingoCardIds', JSON.stringify(Array.from(selectedCardIds)));
+            updateSelectionDisplay(); 
+            validatePlayButton(); 
+        }
+
+        function clearAllSelections() {
+            if (selectedCardIds.size === 0) {
+                speakMessage("ምንም የተመረጡ ካርዶች የሉም።");
+                return;
+            }
+            const confirmation = confirm("ሁሉንም የተመረጡ ካርዶች መሰረዝ ይፈልጋሉ? ይህንን ተግባር መቀልበስ አይቻልም።");
+            if (confirmation) {
+                selectedCardIds.clear();
+                playerBingoCards = {};
+                localStorage.removeItem('selectedBingoCardIds');
+                document.querySelectorAll('.card-id-item.selected').forEach(item => {
+                    item.classList.remove('selected');
+                });
+                updateSelectionDisplay();
+                validatePlayButton();
+                speakMessage("ሁሉም ካርዶች ምርጫቸው ተሰርዟል።");
+            } else {
+                speakMessage("የካርድ ምርጫዎችን መሰረዝ ተሰርዟል።");
+            }
+        }
+
+
+        function updateSelectionDisplay() {
+            const numSelectedCards = selectedCardIds.size;
+            const cardPricePerUnit = parseFloat(cardPriceInput.value); 
+
+            let discountRate = 0;
+            // NEW: 15% discount for 1 to 10 cards
+            if (numSelectedCards > 0 && numSelectedCards <= 10) { 
+                discountRate = DISCOUNT_RATE_TIER1; // 15% discount
+            } else if (numSelectedCards > 10 && numSelectedCards <= 50) { 
+                discountRate = DISCOUNT_RATE_TIER2; // 25% discount
+            } else if (numSelectedCards > 50) { 
+                discountRate = DISCOUNT_RATE_TIER3; // 30% discount
+            }
+
+            const baseValue = numSelectedCards * cardPricePerUnit;
+            currentTotalCardValue = baseValue * (1 - discountRate);
+            
+            totalCardValueSpan.textContent = `${currentTotalCardValue.toFixed(2)} ብር`; 
+            gameTotalCardValueP.textContent = `${currentTotalCardValue.toFixed(2)} ብር`;
+            calledNumbersCounterP.textContent = `${calledNumbers.length} / 75`;
+        }
+
+        function validatePlayButton() {
+            const isCardSelected = selectedCardIds.size > 0; 
+            const isPriceValid = parseFloat(cardPriceInput.value) > 0;
+            playSelectedCardsBtn.disabled = !(isCardSelected && isPriceValid); 
+        }
+
+        // --- Game Page Logic (Bingo Caller Board) ---
+        function initializeBingoCallerBoard() {
+            bingoCallerBoard.innerHTML = ''; 
+
+            const letterRanges = {
+                'B': { min: 1, max: 15 },
+                'I': { min: 16, max: 30 },
+                'N': { min: 31, max: 45 },
+                'G': { min: 46, max: 60 },
+                'O': { min: 61, max: 75 }
+            };
+
+            for (const letter in letterRanges) {
+                const range = letterRanges[letter];
+                const letterSection = document.createElement('div');
+                letterSection.classList.add('letter-section');
+
+                const letterLabel = document.createElement('div');
+                letterLabel.classList.add('letter-label', `${letter.toLowerCase()}-label`);
+                letterLabel.textContent = letter + ">"; 
+                letterSection.appendChild(letterLabel);
+
+                for (let i = range.min; i <= range.max; i++) {
+                    const numberCell = document.createElement('div');
+                    numberCell.classList.add('number-cell');
+                    numberCell.setAttribute('data-number', i);
+                    numberCell.textContent = i;
+                    letterSection.appendChild(numberCell);
+                }
+                bingoCallerBoard.appendChild(letterSection);
+            }
+
+            allNumbers = Array.from({ length: 75 }, (_, i) => i + 1); 
+        }
+
+        function updateGameControls() {
+            startGameBtn.classList.add('hidden');
+            pauseGameBtn.classList.add('hidden');
+            resumeGameBtn.classList.add('hidden');
+            startGameBtn.disabled = true;
+            pauseGameBtn.disabled = true;
+            resumeGameBtn.disabled = true;
+            stopGameBtn.disabled = true;
+            goBackBtn.disabled = true;
+
+            if (gameStatus === 'stopped') {
+                startGameBtn.classList.remove('hidden');
+                startGameBtn.disabled = false;
+                goBackBtn.disabled = false;
+            } else if (gameStatus === 'running') {
+                pauseGameBtn.classList.remove('hidden');
+                pauseGameBtn.disabled = false;
+                stopGameBtn.disabled = false;
+                goBackBtn.disabled = true; 
+            } else if (gameStatus === 'paused') {
+                resumeGameBtn.classList.remove('hidden');
+                resumeGameBtn.disabled = false;
+                stopGameBtn.disabled = false;
+                goBackBtn.disabled = false; 
+            }
+        }
+
+        function startGameLogic() {
+            if (gameStatus === 'stopped') { 
+                availableNumbers = Array.from(allNumbers); 
+                for (let i = availableNumbers.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [availableNumbers[i], availableNumbers[j]] = [availableNumbers[j], availableNumbers[i]];
+                }
+
+                calledNumbers = [];
+                currentCalledNumberDiv.textContent = '?';
+                callOrderMessageP.textContent = ''; 
+                document.querySelectorAll('#bingoCallerBoard .number-cell').forEach(cell => {
+                    cell.classList.remove('called');
+                });
+                Object.values(playerBingoCards).forEach(card => {
+                    card.markedNumbers.clear();
+                });
+            }
+            
+            clearInterval(gameInterval); 
+            gameInterval = setInterval(callNextNumber, CALL_INTERVAL);
+            gameStatus = 'running';
+            updateGameControls();
+            updateCalledNumbersCounter(); 
+            if (calledNumbers.length === 0) { 
+                speakMessage("ጨዋታው ተጀምሯል።"); 
+            }
+        }
+
+        function pauseGame() {
+            clearInterval(gameInterval);
+            gameStatus = 'paused';
+            updateGameControls();
+            speakMessage("ጨዋታው ለአፍታ ቆሟል።"); 
+        }
+
+        function resumeGame() {
+            if (gameStatus === 'paused') {
+                startGameLogic(); 
+                speakMessage("ጨዋታው ቀጥሏል።"); 
+            }
+        }
+
+        function stopGameWithConfirmation() {
+            if (gameStatus === 'stopped') {
+                speakMessage("ጨዋታው አስቀድሞ ቆሟል።");
+                return;
+            }
+            const confirmation = confirm("ጨዋታውን ሙሉ በሙሉ ማቆም ይፈልጋሉ? ይህ ሁሉንም እድገት ይሰርዛል።");
+            if (confirmation) {
+                stopGame();
+                speakMessage("ጨዋታው ሙሉ በሙሉ ቆሟል።");
+            } else {
+                speakMessage("ጨዋታውን ማቆም ተሰርዟል።");
+            }
+        }
+
+        function stopGame() {
+            clearInterval(gameInterval);
+            gameStatus = 'stopped';
+            updateGameControls();
+
+            availableNumbers = Array.from(allNumbers);
+            calledNumbers = [];
+            currentCalledNumberDiv.textContent = '?';
+            callOrderMessageP.textContent = ''; 
+            document.querySelectorAll('#bingoCallerBoard .number-cell').forEach(cell => {
+                cell.classList.remove('called');
+            });
+            Object.values(playerBingoCards).forEach(card => {
+                card.markedNumbers.clear();
+            });
+            
+            cardSearchInput.value = '';
+            hideCardModal();
+            updateCalledNumbersCounter(); 
+        }
+
+        function callNextNumber() {
+            if (availableNumbers.length === 0) {
+                stopGame(); 
+                currentCalledNumberDiv.textContent = 'ጨዋታው አልቋል!';
+                callOrderMessageP.textContent = 'ሁሉም ቁጥሮች ተጠርተዋል!';
+                speakMessage("ሁሉም ቁጥሮች ተጠርተዋል። ጨዋታው አልቋል!"); 
+                return;
+            }
+
+            const randomIndex = Math.floor(Math.random() * availableNumbers.length);
+            const calledNumber = availableNumbers.splice(randomIndex, 1)[0];
+            calledNumbers.unshift(calledNumber); 
+
+            const spokenMessage = getBingoLetterAndAmharicNumber(calledNumber);
+            speakMessage(spokenMessage); 
+
+            updateCurrentCalledNumber(calledNumber); 
+            markNumberOnBoard(calledNumber);
+            updateCalledNumbersCounter(); 
+            
+            let anyCardMarked = false;
+            Object.values(playerBingoCards).forEach(card => {
+                if (card.markNumber(calledNumber)) { 
+                    anyCardMarked = true;
+                }
+            });
+            
+            if (cardModal.classList.contains('visible')) {
+                const currentViewerCardId = parseInt(modalViewerCardDisplay.querySelector('h4')?.textContent.replace('ካርድ ID: ', ''));
+                if (!isNaN(currentViewerCardId) && selectedCardIds.has(currentViewerCardId)) {
+                    displayCardInModal(currentViewerCardId, true); 
+                }
+            }
+        }
+
+        function getAmharicNumberName(number) {
+            const units = ["", "አንድ", "ሁለት", "ሶስት", "አራት", "አምስት", "ስድስት", "ሰባት", "ስምንት", "ዘጠኝ"]; 
+            const tens = ["", "አሥር", "ሃያ", "ሰላሳ", "አርባ", "ሃምሳ", "ስልሳ", "ሰባ", "ሰማንያ", "ዘጠና"];
+
+            if (number === 0) return "ዜሮ";
+            if (number < 10) {
+                return units[number];
+            }
+            if (number === 10) return "አሥር";
+            if (number > 10 && number < 20) {
+                return "አስራ " + units[number % 10];
+            }
+            if (number % 10 === 0) {
+                return tens[number / 10];
+            }
+            
+            const tenPart = Math.floor(number / 10);
+            const unitPart = number % 10;
+            
+            return tens[tenPart] + " " + units[unitPart];
+        }
+
+        function getBingoLetterAndAmharicNumber(number) {
+            let letter = '';
+            if (number >= 1 && number <= 15) {
+                letter = 'ቢ';
+            }
+            else if (number >= 16 && number <= 30) {
+                letter = 'አይ';
+            }
+            else if (number >= 31 && number <= 45) {
+                letter = 'ኤን';
+            } 
+            else if (number >= 46 && number <= 60) {
+                letter = 'ጂ';
+            }
+            else if (number >= 61 && number <= 75) {
+                letter = 'ኦ';
+            }
+            
+            const amharicNumber = getAmharicNumberName(number);
+            
+            return `${letter} ${amharicNumber}`;
+        }
+        
+        function updateCurrentCalledNumber(number) {
+            currentCalledNumberDiv.textContent = number;
+            currentCalledNumberDiv.classList.remove('animate-pulse');
+            void currentCalledNumberDiv.offsetWidth; 
+            currentCalledNumberDiv.classList.add('animate-pulse');
+            
+            const currentCallCount = calledNumbers.length;
+            callOrderMessageP.textContent = `${currentCallCount}ኛ ጥሪ ደርሷል!`;
+        }
+
+        function markNumberOnBoard(number) {
+            const cellToMark = document.querySelector(`#bingoCallerBoard .number-cell[data-number="${number}"]`);
+            if (cellToMark) {
+                cellToMark.classList.add('called');
+            }
+        }
+
+        function updateCalledNumbersCounter() {
+            calledNumbersCounterP.textContent = `${calledNumbers.length} / 75`;
+        }
+
+        // --- Card Viewer Logic (now within Modal) ---
+        function showCardModal() {
+            cardModal.classList.add('visible');
+        }
+
+        function hideCardModal() {
+            cardModal.classList.remove('visible');
+            modalViewerCardDisplay.innerHTML = '';
+            modalWinStatusMessage.classList.add('hidden');
+        }
+
+        function displayCardInModal(cardId, isUpdateDuringGame = false) {
+            modalViewerCardDisplay.innerHTML = ''; 
+            modalWinStatusMessage.classList.add('hidden'); 
+
+            if (isNaN(cardId) || cardId < 1 || cardId > NUM_BINGO_CARDS) {
+                modalViewerCardDisplay.innerHTML = '<p style="color: red; font-weight: bold;">እባክዎን ከ1-150 ባለው ውስጥ ትክክለኛ የካርድ መለያ ቁጥር ያስገቡ።</p>';
+                speakMessage("እባክዎን ከ1 እስከ 150 ባለው ውስጥ ትክክለኛ የካርድ መለያ ቁጥር ያስገቡ።");
+                showCardModal();
+                return;
+            }
+
+            if (!selectedCardIds.has(cardId)) {
+                modalViewerCardDisplay.innerHTML = '<p style="color: red; font-weight: bold;">ይህ ካርድ (ID ' + cardId + ') አልተመረጠም! እባክዎን ከዚህ በፊት ይምረጡት።</p>';
+                speakMessage("ይህ ካርድ ID " + cardId + " አልተመረጠም! እባክዎ ከዚህ በፊት ይምረጡት።");
+                showCardModal();
+                return;
+            }
+
+            const cardToDisplay = playerBingoCards[cardId]; 
+            
+            if (!cardToDisplay) { 
+                modalViewerCardDisplay.innerHTML = '<p style="color: red; font-weight: bold;">ካርዱ አልተገኘም ወይም ትክክለኛ መለያ አይደለም።</p>';
+                speakMessage("ካርዱ አልተገኘም። ትክክለኛ መለያ አይደለም።");
+                showCardModal();
+                return;
+            }
+
+            const cardIdHeader = document.createElement('h4');
+            cardIdHeader.textContent = `ካርድ ID: ${cardId}`;
+            modalViewerCardDisplay.appendChild(cardIdHeader);
+            
+            const headers = ['B', 'I', 'N', 'G', 'O'];
+            const viewerGrid = document.createElement('div');
+            viewerGrid.classList.add('viewer-card-grid'); 
+
+            headers.forEach(header => {
+                const headerCell = document.createElement('div');
+                headerCell.classList.add('header-cell', `${header.toLowerCase()}-header`);
+                headerCell.textContent = header;
+                viewerGrid.appendChild(headerCell);
+            });
+
+            let winningCells = new Set();
+            let hasBingo = cardToDisplay.checkBingo(); 
+            if (hasBingo) {
+                const lines = cardToDisplay.getWinningLines();
+                lines.forEach(line => {
+                    line.forEach(cell => {
+                        winningCells.add(`${cell.r}-${cell.c}`);
+                    });
+                });
+                if (isUpdateDuringGame) { 
+                    applauseSound.currentTime = 0;
+                    applauseSound.play();
+                }
+            }
+            
+            cardToDisplay.cardGrid.forEach((row, rIdx) => {
+                row.forEach((cellContent, cIdx) => {
+                    const cardCell = document.createElement('div');
+                    cardCell.classList.add('card-number-cell');
+                    cardCell.textContent = cellContent;
+
+                    if (cellContent === 'FREE') {
+                        cardCell.classList.add('free-space');
+                    } else if (cardToDisplay.markedNumbers.has(cellContent)) {
+                        cardCell.classList.add('matched');
+                    }
+
+                    if (winningCells.has(`${rIdx}-${cIdx}`)) {
+                        cardCell.classList.add('winner-cell');
+                    }
+                    viewerGrid.appendChild(cardCell); 
+                });
+            });
+            modalViewerCardDisplay.appendChild(viewerGrid); 
+
+            modalWinStatusMessage.classList.remove('hidden', 'winner', 'loser');
+            if (hasBingo) {
+                modalWinStatusMessage.classList.add('winner');
+                modalWinStatusMessage.textContent = `ቢንጎ! ካርድ ${cardId} አሸንፏል!`;
+                if (isUpdateDuringGame) {
+                    speakMessage(`ቢንጎ! ካርድ ${cardId} አሸንፏል!`); 
+                }
+            } else {
+                modalWinStatusMessage.classList.add('loser');
+                modalWinStatusMessage.textContent = `ካርድ ${cardId} ገና ቢንጎ አልሰራም።`;
+            }
+
+            showCardModal();
+        }
+
+
+        // --- Event Listeners ---
+        cardPriceInput.addEventListener('input', () => {
+            updateSelectionDisplay();
+            validatePlayButton();
+        });
+
+        intervalRadios.forEach(radio => {
+            radio.addEventListener('change', (event) => {
+                CALL_INTERVAL = parseInt(event.target.value);
+                console.log("Call Interval set to:", CALL_INTERVAL / 1000, "seconds");
+                if (gameStatus === 'running') {
+                    clearInterval(gameInterval);
+                    gameInterval = setInterval(callNextNumber, CALL_INTERVAL);
+                }
+            });
+        });
+
+        playSelectedCardsBtn.addEventListener('click', () => {
+            if (selectedCardIds.size > 0 && parseFloat(cardPriceInput.value) > 0) { 
+                showPage(gamePage);
+                stopGame(); 
+            } else {
+                alert('እባክዎን ቢያንስ አንድ ካርድ ይምረጡ እና ትክክለኛ የካርድ ዋጋ ያስገቡ!'); 
+                speakMessage("እባክዎን ቢያንስ አንድ ካርድ ይምረጡ እና ትክክለኛ የካርድ ዋጋ ያስገቡ!"); 
+            }
+        });
+
+        clearAllSelectionsBtn.addEventListener('click', clearAllSelections);
+
+        startGameBtn.addEventListener('click', startGameLogic); 
+        pauseGameBtn.addEventListener('click', pauseGame); 
+        resumeGameBtn.addEventListener('click', resumeGame); 
+        stopGameBtn.addEventListener('click', stopGameWithConfirmation);
+
+        goBackBtn.addEventListener('click', () => {
+            if (gameStatus === 'running' || gameStatus === 'paused') {
+                const confirmation = confirm("ወደ ካርድ ምርጫ ገጽ መመለስ ይፈልጋሉ? ጨዋታው ይጠፋል!");
+                if (!confirmation) {
+                    speakMessage("ወደ ካርድ ምርጫ ገጽ መመለስ ተሰርዟል።");
+                    return;
+                }
+            }
+            if (synth && synth.speaking) {
+                synth.cancel();
+            }
+            stopGame(); 
+            showPage(cardSelectionPage);
+            initializeCardSelectionGrid(); 
+            updateSelectionDisplay(); 
+            validatePlayButton(); 
+        });
+
+        cardSearchInput.addEventListener('keypress', (event) => {
+            if (event.key === 'Enter') {
+                showCardInModalBtn.click(); 
+            }
+        });
+
+        showCardInModalBtn.addEventListener('click', () => { 
+            const inputId = parseInt(cardSearchInput.value);
+            displayCardInModal(inputId); 
+        });
+
+        closeModalBtn.addEventListener('click', hideCardModal);
+
+        cardModal.addEventListener('click', (event) => {
+            if (event.target === cardModal) {
+                hideCardModal();
+            }
+        });
+
+        // --- Initial Setup ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeSpeechSynthesis(); 
+            initializeBingoCallerBoard(); 
+            initializeCardSelectionGrid();
+            showPage(cardSelectionPage); 
+            updateGameControls(); 
+            validatePlayButton(); 
+
+            const defaultIntervalRadio = document.querySelector('input[name="callInterval"][value="3000"]');
+            if (defaultIntervalRadio) {
+                defaultIntervalRadio.checked = true;
+                CALL_INTERVAL = parseInt(defaultIntervalRadio.value);
+            }
+            updateSelectionDisplay();
+        });
+    </script>
+</body>
+</html>
